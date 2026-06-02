@@ -27,16 +27,16 @@ def isolate_protein(input_pdb: str, output_pdb: str) -> None:
     """
     Removes the membrane matrix and glycans to isolate the protein structure.
 
-    Reads the coordinate file and filters the system to retain only the
-    spike protein trimers based on their specific segment identifiers.
+    Reads the coordinate file and filters the system to retain all domains
+    of the spike protein trimers based on wildcard segment identifiers.
     Writes the isolated protein structure to a new PDB file.
     """
     # Loads the structural data into an MDAnalysis Universe
     u = mda.Universe(input_pdb)
 
-    # Selects only the spike protein trimer segments (AS1, BS1, CS1).
-    # This action discards the MEMB segment and any remaining glycans.
-    protein_only = u.select_atoms("segid AS1 BS1 CS1")
+    # Selects all structural domains (e.g., S1, S2) for chains A, B, and C.
+    # Wildcards ensure AS1, AS2, BS1, BS2, CS1, and CS2 are all retained.
+    protein_only = u.select_atoms("segid AS* BS* CS*")
 
     # Writes the isolated protein atoms to the designated output file
     protein_only.write(output_pdb)
