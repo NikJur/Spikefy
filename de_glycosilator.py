@@ -1,0 +1,27 @@
+import MDAnalysis as mda
+
+
+def deglycosylate_system(input_pdb: str, output_pdb: str) -> None:
+    """
+    Removes glycan chains from a complex PDB structure.
+
+    Reads the input coordinate file and constructs an atom group containing
+    the protein, membrane, and any surrounding solvent or ions. Excludes
+    atoms corresponding to glycan residues based on their segment
+    identifiers or residue names. Writes the retained atoms to a new PDB file.
+    """
+    # Loads the structural data into an MDAnalysis Universe
+    u = mda.Universe(input_pdb)
+
+    # Defines the selection criteria to exclude the glycans.
+    # The negative selection drops any segment starting with 'G' (e.g., G60)
+    # and drops specific carbohydrate residue names (e.g., AMANG).
+    # Adapts the string to include other glycan names if they are present.
+    clean_system = u.select_atoms("not (segid G* or resname AMANG)")
+
+    # Writes the filtered atom group to the designated output file
+    clean_system.write(output_pdb)
+
+
+# Executes the function on the target file
+deglycosylate_system("./PDB_files/spike_closed_prot_glyc_memb_amarolab.pdb", "./PDB_files/spike_closed_prot_Deglyc_memb.pdb")
