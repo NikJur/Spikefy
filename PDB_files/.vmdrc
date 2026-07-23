@@ -1,0 +1,26 @@
+display projection orthographic
+
+menu main on
+
+display nearclip set 0
+
+axes location off
+
+package require pbctools
+pbc box -width 1
+
+color Display Background white
+
+display depthcue off
+
+set env(VMDFILECHOOSER) FLTK
+
+color Labels Atoms black
+
+color Labels Bonds black
+
+label textthickness 2.0
+
+mol modcolor 0 0 Chain
+
+
